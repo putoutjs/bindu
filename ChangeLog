@@ -1,3 +1,23 @@
+2026.12.15, v2.7.0
+
+fix:
+- b11c179 process: keep text outside of words
+- a36d7a0 apply-sassa: keep visarga before khar and sibilant
+- bc4f8c0 apply-padantad: guard pragrhya
+- 4bb9712 apply-eco-yavayava: guard pragrhya, not every inflected word
+
+feature:
+- 4cc5ea7 tarka: improve
+- e05ddd0 chandra: add
+- 1b88050 bindu: eslint-plugin-putout v32.0.0
+- bc9af5f bindu: @indic-transliteration/sanscript v2.0.0
+- 0e94a77 apply-vavasane: add
+- 7713a5e pause: punctuation ends the phrase
+- 6a10e70 apply-sadiraprateh: add
+- 1b9305f apply-ruh: add
+- eb62474 apply-pumah-khayyampare: add
+- 31dc434 pragrhya: amI, amU
+
 2026.10.29, v2.6.0
 
 fix:

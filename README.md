@@ -101,6 +101,38 @@ bindu('tat wIkA', {
 Some sūtras allow two correct forms. The rule list marks them "optional"
 and says which form you get by default; switch the rule to get the other one.
 
+## Chandra
+
+`chandra` recovers the original words from a sandhi-merged chunk, the reverse of `bindu()`.
+By default it returns just the best-ranked split, as a plain string, not an object like
+`bindu()`:
+
+```js
+import {chandra} from 'bindu';
+
+chandra('rAmeva', {type: 'slp1'});
+// 'rAma iva'
+```
+
+Pass `{variants: true}` to see every other candidate it considered, and why the winner won:
+
+```js
+chandra('rAmeva', {type: 'slp1', variants: true});
+// {
+//   code: 'rAma iva',
+//   variants: [
+//     {first: 'rAma', second: 'iva', score: 1, verified: true},
+//     ...
+//   ]
+// }
+```
+
+Takes the same `type`/`from` options as `bindu()`. Only splits a single merged chunk into two
+parts, it does not (yet) walk a whole phrase word by word.
+
+Note the asymmetry with `bindu()`: `bindu(...).code` works, `chandra(...).code` does not
+(unless `variants: true`), since the default return value is the string itself.
+
 ## Not supported
 
 Some sūtras need to know the morphemes of a word, and a text does not carry
@@ -122,6 +154,8 @@ Two more limits:
 - A last word without punctuation gets no pause: write `.` after it to get
   `rāmaḥ.` from `rāmas.`
 - Vedic accent marks are not letters: they end the word.
+- `chandra` cannot recover lexicalized upasarga-compounds (e.g. `duṣpāra` from `duḥ` + `pāra`),
+  these need a closed prefix-allomorph table, not a general sandhi rule.
 
 ## Rules
 
@@ -674,6 +708,29 @@ Example:
 ```
 अन्ते + अपि → अन्तेऽपि
 ```
+
+### Chandra
+
+#### ac
+
+- `apply-a-sandhi` - ād guṇaḥ / vṛddhir eci (6.1.87–6.1.91): a/A + vowel
+- `apply-ik-sandhi` - iko yaṇ aci (6.1.77), savarṇa-dīrgha (6.1.101)
+- `apply-ec-sandhi` - eco'yavāyāvaḥ (6.1.78) + eṅaḥ padāntād ati exception (6.1.109)
+- `apply-c-doubling` - vowel + c/C doubling before a following c
+
+#### visarga
+
+- `apply-as-sandhi` - visarga sandhi after a short "as"
+- `apply-aas-sandhi` - visarga sandhi after a long "As"
+- `apply-other-s-sandhi` - visarga sandhi after any other vowel + r/s
+- `apply-s-elision` - bare trailing "s" realizes as visarga "H"
+
+#### hal
+
+- `apply-t-sandhi` - word-final "t" sandhi
+- `apply-n-sandhi` - word-final "n" sandhi
+- `apply-m-sandhi` - anusvāra + homorganic-nasal parasavarṇa (8.4.58)
+- `apply-other-cons-sandhi` - jaśtva (8.2.39): word-final k/w/p voice/nasalize before a voiced sound
 
 ## License
 

@@ -46,6 +46,7 @@
     "#sandhi": "./lib/runners/sandhi/sandhi.js",
     "#shraum": "./lib/runners/shraum/shraum.js",
     "#glaum": "./lib/runners/glaum/glaum.js",
+    "#varna": "./lib/chandra/prakriya/varna.js",
     "#test": "./test/create-test.js"
   },
   "dependencies": {

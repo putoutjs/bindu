@@ -55,7 +55,7 @@
   "devDependencies": {
     "@putout/test": "^15.1.1",
     "eslint": "^10.0.0",
-    "eslint-plugin-putout": "^31.0.0",
+    "eslint-plugin-putout": "^32.0.0",
     "fast-xml-parser": "^5.3.3",
     "ipull": "^4.0.3",
     "madrun": "^13.0.0",

@@ -78,12 +78,12 @@ one.
 
 ## Options
 
-| option  | default        | what it does |
-|---------|----------------|--------------|
+| option  | default        | what it does                                             |
+|---------|----------------|----------------------------------------------------------|
 | `type`  | `'devanagari'` | script of the result: `'devanagari'`, `'iast'`, `'slp1'` |
-| `from`  | detected       | script of the input, same values |
-| `fix`   | `true`         | `false` only reports what would change, in `places` |
-| `rules` | `{}`           | switch rules on or off by name |
+| `from`  | detected       | script of the input, same values                         |
+| `fix`   | `true`         | `false` only reports what would change, in `places`      |
+| `rules` | `{}`           | switch rules on or off by name                           |
 
 Every rule has a name: its group and its folder, like `sandhi/hal/apply-shtutva`.
 Switch one rule off, a whole group off, or an optional rule on:
@@ -110,14 +110,19 @@ By default it returns just the best-ranked split, as a plain string, not an obje
 ```js
 import {chandra} from 'bindu';
 
-chandra('rAmeva', {type: 'slp1'});
+chandra('rAmeva', {
+    type: 'slp1',
+});
 // 'rAma iva'
 ```
 
 Pass `{variants: true}` to see every other candidate it considered, and why the winner won:
 
 ```js
-chandra('rAmeva', {type: 'slp1', variants: true});
+chandra('rAmeva', {
+    type: 'slp1',
+    variants: true,
+});
 // {
 //   code: 'rAma iva',
 //   variants: [
@@ -139,15 +144,15 @@ Some sūtras need to know the morphemes of a word, and a text does not carry
 them. Their results differ for the same letters, so bindu applies the general
 rule instead:
 
-| sūtra | needs | bindu gives |
-|---|---|---|
-| 6.1.94 | `pra` + a root that starts with `e`: `prejate` | `prEjate` |
-| 6.1.89 | `pra` + `edhate`: `praidhate` | `prEdhate` |
-| 6.1.91 | `upa` + a root that starts with `ṛ`: `upārcchati` | `uparcCati` |
-| 6.1.107 | a stem + the ending `am`: `rāmam` | `rAmAm` |
-| 8.3.25 | `samrāj` | `saM rAj` |
-| 8.4.1, 8.4.2, 8.4.14 | `ṇ` inside a word: `rāmeṇa`, `praṇayati` | no change |
-| 8.2.30, 8.2.31, 8.2.40 | endings of verbs: `vakti`, `labdha` | no change |
+| sūtra                  | needs                                             | bindu gives |
+|------------------------|---------------------------------------------------|-------------|
+| 6.1.94                 | `pra` + a root that starts with `e`: `prejate`    | `prEjate`   |
+| 6.1.89                 | `pra` + `edhate`: `praidhate`                     | `prEdhate`  |
+| 6.1.91                 | `upa` + a root that starts with `ṛ`: `upārcchati` | `uparcCati` |
+| 6.1.107                | a stem + the ending `am`: `rāmam`                 | `rAmAm`     |
+| 8.3.25                 | `samrāj`                                          | `saM rAj`   |
+| 8.4.1, 8.4.2, 8.4.14   | `ṇ` inside a word: `rāmeṇa`, `praṇayati`          | no change   |
+| 8.2.30, 8.2.31, 8.2.40 | endings of verbs: `vakti`, `labdha`               | no change   |
 
 Two more limits:
 
@@ -721,7 +726,7 @@ Example:
 #### visarga
 
 - `apply-as-sandhi` - visarga sandhi after a short "as"
-- `apply-aas-sandhi` - visarga sandhi after a long "As"
+- `apply-as-sandhi` - visarga sandhi after a long "As"
 - `apply-other-s-sandhi` - visarga sandhi after any other vowel + r/s
 - `apply-s-elision` - bare trailing "s" realizes as visarga "H"
 
